@@ -10,7 +10,7 @@
 ############################
 
 # Name of website
-title: "Duarte Santos"
+title: "duartecsantos"
 
 # Your name to show in the footer
 author: "Duarte Santos"
@@ -20,7 +20,15 @@ author: "Duarte Santos"
 ###############################################
 
 navbar-links:
-  About Me: "aboutme"
+  cve: "cves"
+  talks: "talks"
+
+# Shown as a pink heart next to the light/dark slider (remove the line to hide it)
+sponsor-url: "https://github.com/sponsors/duartecsantos"
+
+# Extra files from _includes/ to add to the navbar (sponsor heart + light/dark slider)
+navbar-extra:
+  - "navbar-actions.html"
 
 ################
 # --- Logo --- #
@@ -28,7 +36,7 @@ navbar-links:
 
 # Image to show in the navigation bar - works best with a square image
 # Remove this parameter if you don't want an image in the navbar
-avatar: "/assets/img/avatar.png"
+avatar: "/assets/img/avatar.png"  # not shown on any page (show-avatar: false in defaults below); only used as the image in link previews
 
 # By default, the image is cut into a circle. You can disable this behaviour by setting 'round-avatar: false'
 round-avatar: true
@@ -48,10 +56,10 @@ round-avatar: true
 social-network-links:
 #  email: "someone@example.com"
   linkedin: duartecsantos
+  twitter: duartecsantos_
   github: duartecsantos
   rss: true  # remove this line if you don't want to show an RSS link at the bottom
 #  facebook: deanattali
-#  twitter: daattali
 #  patreon: DeanAttali
 #  youtube: "@daattali"
 #  whatsapp: 15551212
@@ -100,6 +108,9 @@ share-links-active:
 # Remove this if you don't want a link in the footer
 #url-pretty: "MyWebsite.com"
 
+# Hide the "Powered by Beautiful Jekyll" line in the footer
+remove-ads: true
+
 # Add the website title to the title of every page
 title-on-all-pages: true
 
@@ -107,13 +118,13 @@ title-on-all-pages: true
 excerpt_length: 50
 
 # Whether or not to show an excerpt for every blog post in the feed page
-feed_show_excerpt: true
+feed_show_excerpt: false
 
 # Whether or not to show a list of tags below each post preview in the feed page
-feed_show_tags: true
+feed_show_tags: false
 
 # Add a search button to the navbar
-post_search: true
+post_search: false
 
 # Add a button in the footer to edit the current page. Only works if your website is hosted on GitHub
 #edit_page_button: true
@@ -132,17 +143,17 @@ keywords: "cybersecurity,cyber security,pentest,penetration test,ctf,capture the
 
 # Personalize the colours in your website. Colour values can be any valid CSS colour
 
-page-col: "#FFFFFF"
-text-col: "#404040"
-link-col: "#008AFF"
-hover-col: "#0085A1"
-navbar-col: "#EAEAEA"
-navbar-text-col: "#404040"
-navbar-border-col: "#DDDDDD"
-footer-col: "#EAEAEA"
-footer-text-col: "#777777"
-footer-link-col: "#404040"
-footer-hover-col: "#0085A1"
+page-col: "#0D1117"
+text-col: "#C9D1D9"
+link-col: "#3FB950"
+hover-col: "#56D364"
+navbar-col: "#161B22"
+navbar-text-col: "#C9D1D9"
+navbar-border-col: "#161B22"
+footer-col: "#161B22"
+footer-text-col: "#8B949E"
+footer-link-col: "#C9D1D9"
+footer-hover-col: "#3FB950"
 
 # Alternatively, the navbar, footer, and page background can be set to an image
 # instead of colour
@@ -152,11 +163,13 @@ footer-hover-col: "#0085A1"
 #page-img: "/assets/img/bgimage.png"
 
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
-#mobile-theme-col: "#0085A1"
+mobile-theme-col: "#161B22"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:
-  - "/assets/css/page-dark-mode.css"
+  - "/assets/css/code-dark.css"   # generated: bundle exec rougify style github.dark --scope .highlight > assets/css/code-dark.css
+  - "/assets/css/code-light.css"  # generated: bundle exec rougify style github.light --scope '[data-theme="light"] .highlight' > assets/css/code-light.css
+  - "/assets/css/custom.css"      # small tweaks the theme has no setting for
 
 # If you have common JavaScript files that should be included in every page, list them here
 #site-js:
@@ -259,7 +272,7 @@ date_format: "%B %-d, %Y"
 timezone: "Europe/Lisbon"
 markdown: kramdown
 highlighter: rouge
-permalink: /:year-:month-:day-:title/
+permalink: /posts/:slug/   # each post sets its own "slug:"; old addresses redirect via "redirect_from:"
 paginate: 5
 
 kramdown:
@@ -274,27 +287,30 @@ defaults:
     values:
       layout: "post"
       comments: true  # add comments to all blog posts
-      social-share: true # add social media sharing buttons to all blog posts
+      social-share: false # no social media sharing buttons at the end of posts
   -
     scope:
       path: "" # any file that's not a post will be a "page" layout by default
     values:
       layout: "page"
+      show-avatar: false   # never show the navbar avatar
+      head-extra:
+        - "theme-init.html"  # applies the saved light/dark choice before the page is drawn
 
 # Exclude these files from production site
 exclude:
-  - CHANGELOG.md
   - CNAME
   - Gemfile
   - Gemfile.lock
+  - beautiful-jekyll-theme.gemspec
   - LICENSE
   - README.md
-  - screenshot.png
   - docs/
 
 plugins:
   - jekyll-paginate
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 # Beautiful Jekyll / Dean Attali
 # 2fc73a3a967e97599c9763d05e564189

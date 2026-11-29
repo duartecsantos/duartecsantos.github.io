@@ -1,0 +1,31 @@
+<!-- Right side of the navbar, after the vertical bar: sponsor heart + light/dark slider.
+     Added via "navbar-extra" in _config.yml; the heart's link is "sponsor-url" there. -->
+<div id="navbar-actions">
+  {% if site.sponsor-url %}
+  <a id="navbar-sponsor" href="{{ site.sponsor-url }}" title="Sponsor me on GitHub">
+    <span class="far fa-heart" aria-hidden="true"></span>
+    <span class="sr-only">Sponsor</span>
+  </a>
+  {% endif %}
+  <button id="theme-toggle" type="button" role="switch" aria-checked="false" title="Toggle light/dark mode" aria-label="Light mode">
+    <span class="theme-switch-track">
+      <span class="theme-switch-knob">
+        <span class="fas fa-moon theme-icon-dark" aria-hidden="true"></span>
+        <span class="fas fa-sun theme-icon-light" aria-hidden="true"></span>
+      </span>
+    </span>
+  </button>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, button = document.getElementById("theme-toggle");
+    var sync = function () { button.setAttribute("aria-checked", root.getAttribute("data-theme") === "light"); };
+    sync();
+    button.addEventListener("click", function () {
+      var light = root.getAttribute("data-theme") !== "light";
+      if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+      sync();
+    });
+  })();
+</script>

@@ -1,7 +1,8 @@
 ---
 layout: post
-title: Cross-Site Scripting (XSS) in Go
-subtitle: Guessing unknown MIME types
+title: Guessing unknown MIME types in Go
+slug: go-mime-sniffing-xss
+redirect_from: /2024-03-31-DetectContentType/
 tags: []
 ---
 

@@ -1,0 +1,6 @@
+<!-- Dark is the default. If the visitor picked light mode before, apply it before the page is drawn (avoids a flash). -->
+<script>
+  try {
+    if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light");
+  } catch (e) {}
+</script>

@@ -14,3 +14,6 @@ gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
   
 gemspec
 
+# Redirects old post addresses to the new ones (supported by GitHub Pages)
+gem "jekyll-redirect-from", "~> 0.16"
+
