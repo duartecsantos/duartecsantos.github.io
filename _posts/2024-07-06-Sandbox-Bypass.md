@@ -2,7 +2,6 @@
 layout: post
 title: Using built-in objects to bypass a sandboxed environment
 slug: pandas-sandbox-bypass
-redirect_from: /2024-07-06-Sandbox-Bypass/
 subtitle: 
 tags: []
 ---

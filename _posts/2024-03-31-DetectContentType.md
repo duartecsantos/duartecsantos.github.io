@@ -2,7 +2,6 @@
 layout: post
 title: Guessing unknown MIME types in Go
 slug: go-mime-sniffing-xss
-redirect_from: /2024-03-31-DetectContentType/
 tags: []
 ---
 
