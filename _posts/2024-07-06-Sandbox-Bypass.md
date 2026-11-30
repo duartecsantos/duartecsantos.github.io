@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Using built-in objects to bypass a sandboxed environment
+title: Gadget-chaining my way to Code Injection in Pandas
 slug: pandas-sandbox-bypass
 subtitle: 
 tags: []
